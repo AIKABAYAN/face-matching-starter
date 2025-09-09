@@ -1,0 +1,39 @@
+version: '3.8'
+services:
+  api:
+    build: .
+    ports: ["8000:8000"]
+    volumes:
+      - ./data:/app/data:ro
+      - ./matched:/app/matched
+      - ./logs:/app/logs
+      - ./progress:/app/progress
+      - ./exports:/app/exports
+      - ./thumbnails:/app/thumbnails
+      - ./face_crops:/app/face_crops
+      - ./annotated:/app/annotated
+      - ./comparisons:/app/comparisons
+      - ./query_images:/app/query_images
+      - ./charts:/app/charts
+    environment:
+      DATA_DIR: /app/data
+      MATCHED_DIR: /app/matched
+      LOGS_DIR: /app/logs
+      THUMBS_DIR: /app/thumbnails
+      CROPS_DIR: /app/face_crops
+      ANNOTATED_DIR: /app/annotated
+      COMPARISONS_DIR: /app/comparisons
+      QUERY_DIR: /app/query_images
+      CHARTS_DIR: /app/charts
+      CONFIDENCE_THRESHOLD: 0.6
+      MAX_MATCHES: 50
+    restart: unless-stopped
+
+  web:
+    image: nginx:alpine
+    ports: ["80:80"]
+    volumes:
+      - ./frontend:/usr/share/nginx/html
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on: [api]
+    restart: unless-stopped

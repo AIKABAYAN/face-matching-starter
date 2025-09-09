@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Face Matching</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header><h1>Face Matching Demo</h1></header>
+  <main>
+    <section id="camera">
+      <video id="video" autoplay playsinline></video>
+      <canvas id="canvas" class="hidden"></canvas>
+      <div class="controls">
+        <button id="btnStart">Start Camera</button>
+        <button id="btnCapture">Capture & Match</button>
+        <label>Threshold <input id="threshold" type="number" step="0.01" min="0" max="1" value="0.6" /></label>
+        <label>Max <input id="maxMatches" type="number" min="1" max="50" value="10" /></label>
+      </div>
+    </section>
+
+    <section id="status">
+      <div id="progress"></div>
+    </section>
+
+    <section id="results">
+      <h2>Results</h2>
+      <div id="grid" class="grid"></div>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
